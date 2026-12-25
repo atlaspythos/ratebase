@@ -10,13 +10,13 @@ window.RATEBASE_CONFIG = {
   // Optional banner/link for your own digital product (e.g., Gumroad/Payhip invoice & proposal kit).
   // Set `enabled: true` and replace `url` with your real storefront link once published.
   digitalProduct: {
-    enabled: false,
+    enabled: true,
     badge: "Template Pack",
     title: "Freelance Proposal & Invoice Kit",
     description:
-      "Editable 3-tier quote email scripts, scope-of-work checklist, and cash-flow tracker.",
+      "Editable 3-tier proposal, auto-calculating invoice, 8 client email scripts, scope checklist, and tax tracker.",
     ctaLabel: "Get the kit",
-    url: "https://gumroad.com/"
+    url: "https://auringer.gumroad.com/l/juzkcu"
   },
 
   // Set `enabled: true` once you add approved AdSense or sponsor HTML in index.html
