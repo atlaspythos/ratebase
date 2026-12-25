@@ -1,0 +1,15 @@
+{
+  "name": "RateBase — Freelance Rate Calculator",
+  "short_name": "RateBase",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f6f4",
+  "theme_color": "#0f6b4f",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
