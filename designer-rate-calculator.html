@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="d4cL72xT6kCa0WTmKM0kULmhURv2MDEwe7MBsc5EjaY" />
+  <title>Freelance Graphic &amp; UX Designer Rate Calculator — RateBase</title>
+  <meta name="description" content="Calculate your sustainable freelance graphic, brand, or UX designer hourly rate, day rate, and 3-tier client proposal quotes—accounting for revisions, taxes, and unpaid admin time." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f6b4f" />
+
+  <!-- Open Graph / Social Preview -->
+  <link rel="canonical" href="https://atlaspythos.github.io/ratebase/designer-rate-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://atlaspythos.github.io/ratebase/designer-rate-calculator.html" />
+  <meta property="og:title" content="Freelance Graphic &amp; UX Designer Rate Calculator — RateBase" />
+  <meta property="og:description" content="Calculate your sustainable freelance graphic, brand, or UX designer hourly rate, day rate, and 3-tier client proposal quotes—accounting for revisions, taxes, and unpaid admin time." />
+  <meta property="og:image" content="https://atlaspythos.github.io/ratebase/social-share-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Freelance Graphic &amp; UX Designer Rate Calculator — RateBase" />
+  <meta name="twitter:description" content="Calculate your sustainable freelance graphic, brand, or UX designer hourly rate, day rate, and 3-tier client proposal quotes—accounting for revisions, taxes, and unpaid admin time." />
+  <meta name="twitter:image" content="https://atlaspythos.github.io/ratebase/social-share-card.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Structured Data for Rich Search Snippets -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "RateBase Freelance Rate Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free freelance hourly rate, day rate, monthly retainer, and 3-tier project quote calculator factoring in taxes, business expenses, PTO, and billable utilization."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate my freelance hourly rate from a target salary?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Start with your desired annual take-home pay, divide by (1 - your combined effective tax rate) to get pre-tax income, add annual business expenses and a profit buffer, then divide by your realistic annual billable hours (typically 50% to 70% of total working hours)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What percentage of my working hours should be billable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most solo freelancers bill between 55% and 70% of their total working hours. The remaining 30% to 45% goes to sales calls, proposals, invoicing, bookkeeping, marketing, email, and learning."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why should I include a profit margin on top of my take-home pay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 10% to 20% business buffer protects you against slow months, unpaid gaps between clients, late invoices, hardware replacements, and scope creep without cutting into your personal living expenses."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I charge hourly or fixed project rates?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fixed project rates are usually better for both you and the client once you know how long a deliverable takes. Clients get budget certainty, and you aren't penalized financially for working faster as you gain experience."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-default-preset="designer">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" id="brand-home">
+        <img src="./favicon.svg" alt="" class="brand-mark" width="28" height="28" />
+        <span>RateBase</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#quote-builder">Project Quote</a>
+        <a href="#benchmarks" class="hide-mobile">Utilization</a>
+        <a href="#methodology" class="hide-mobile">Formula</a>
+        <a href="#faq">FAQ</a>
+        <label for="currency-select" class="sr-only">Currency</label>
+        <select id="currency-select" class="currency-select" aria-label="Select currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="CAD">CAD ($)</option>
+          <option value="AUD">AUD ($)</option>
+        </select>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <h1>Freelance Graphic &amp; UX Designer Rate Calculator</h1>
+      <p class="hero-sub">
+        Pre-loaded with typical freelance design benchmarks ($80k target take-home, 28% tax, $600/mo creative suite &amp; software overhead, 65% billable time). Edit any field to fit your studio.
+      </p>
+      <div class="presets-row" role="group" aria-label="Role presets">
+        <span class="presets-label">Presets</span>
+        <button type="button" class="preset-btn" id="preset-developer" data-preset="developer" aria-pressed="false">Developer</button>
+        <button type="button" class="preset-btn" id="preset-designer" data-preset="designer" aria-pressed="true">Designer</button>
+        <button type="button" class="preset-btn" id="preset-writer" data-preset="writer" aria-pressed="false">Copywriter</button>
+        <button type="button" class="preset-btn" id="preset-consultant" data-preset="consultant" aria-pressed="false">Consultant</button>
+        <button type="button" class="preset-btn" id="preset-video" data-preset="video" aria-pressed="false">Video Editor</button>
+        <button type="button" class="preset-btn" id="preset-marketer" data-preset="marketer" aria-pressed="false">Marketer</button>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Rate calculator">
+      <!-- Inputs Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Your annual numbers</h2>
+          <button type="button" class="text-btn" id="reset-defaults">Reset defaults</button>
+        </div>
+
+        <div class="field-grid">
+          <div class="field field-full">
+            <div class="field-top">
+              <label for="input-net-income">Target annual take-home pay</label>
+              <span class="field-hint">After taxes &amp; expenses</span>
+            </div>
+            <div class="input-wrap">
+              <span class="input-prefix" data-currency-symbol>$</span>
+              <input type="number" id="input-net-income" class="num-input has-prefix" min="10000" max="500000" step="1000" value="80000" />
+            </div>
+            <input type="range" id="range-net-income" class="slider" min="20000" max="250000" step="2500" value="80000" aria-label="Target annual take-home pay slider" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="input-tax-rate">Combined tax rate</label>
+              <span class="field-hint">Income + SE tax</span>
+            </div>
+            <div class="input-wrap">
+              <input type="number" id="input-tax-rate" class="num-input has-suffix" min="0" max="65" step="1" value="28" />
+              <span class="input-suffix">%</span>
+            </div>
+            <input type="range" id="range-tax-rate" class="slider" min="5" max="55" step="1" value="28" aria-label="Combined tax rate slider" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="input-expenses">Monthly expenses</label>
+              <span class="field-hint">Tools, health, ops</span>
+            </div>
+            <div class="input-wrap">
+              <span class="input-prefix" data-currency-symbol>$</span>
+              <input type="number" id="input-expenses" class="num-input has-prefix" min="0" max="15000" step="50" value="600" />
+            </div>
+            <input type="range" id="range-expenses" class="slider" min="0" max="4000" step="50" value="600" aria-label="Monthly expenses slider" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="input-vacation">Weeks off / year</label>
+              <span class="field-hint">PTO + holidays</span>
+            </div>
+            <div class="input-wrap">
+              <input type="number" id="input-vacation" class="num-input has-suffix" min="0" max="26" step="1" value="4" />
+              <span class="input-suffix">wk</span>
+            </div>
+            <input type="range" id="range-vacation" class="slider" min="0" max="16" step="1" value="4" aria-label="Weeks off per year slider" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="input-hours-week">Total hours / week</label>
+              <span class="field-hint">All work time</span>
+            </div>
+            <div class="input-wrap">
+              <input type="number" id="input-hours-week" class="num-input has-suffix" min="10" max="70" step="1" value="40" />
+              <span class="input-suffix">hr</span>
+            </div>
+            <input type="range" id="range-hours-week" class="slider" min="15" max="60" step="1" value="40" aria-label="Total hours per week slider" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="input-billable-pct">Billable utilization</label>
+              <span class="field-hint">Avg: 55–70%</span>
+            </div>
+            <div class="input-wrap">
+              <input type="number" id="input-billable-pct" class="num-input has-suffix" min="20" max="95" step="1" value="65" />
+              <span class="input-suffix">%</span>
+            </div>
+            <input type="range" id="range-billable-pct" class="slider" min="30" max="90" step="1" value="65" aria-label="Billable utilization slider" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="input-profit-margin">Business buffer</label>
+              <span class="field-hint">Slow months, profit</span>
+            </div>
+            <div class="input-wrap">
+              <input type="number" id="input-profit-margin" class="num-input has-suffix" min="0" max="50" step="1" value="15" />
+              <span class="input-suffix">%</span>
+            </div>
+            <input type="range" id="range-profit-margin" class="slider" min="0" max="35" step="1" value="15" aria-label="Business profit buffer slider" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Results Panel -->
+      <div class="panel results-panel" aria-live="polite">
+        <div class="headline-rate">
+          <div>
+            <div class="rate-caption">Minimum sustainable hourly rate</div>
+            <p class="rate-value">
+              <span id="out-hourly">$109</span><span class="rate-unit">/hr</span>
+            </p>
+          </div>
+          <div class="rate-sub">
+            <div><strong id="out-billable-hours">1,248</strong> billable hrs/yr</div>
+            <div><span id="out-working-weeks">48</span> working weeks</div>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric">
+            <div class="metric-label">Day rate</div>
+            <div class="metric-val" id="out-day-rate">$875</div>
+            <div class="metric-note">8-hr client day</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Weekly rate</div>
+            <div class="metric-val" id="out-weekly-rate">$2,844</div>
+            <div class="metric-note" id="out-weekly-note">26 billable hrs</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Monthly target</div>
+            <div class="metric-val" id="out-monthly-rate">$11,375</div>
+            <div class="metric-note">avg gross billing</div>
+          </div>
+        </div>
+
+        <div class="breakdown-block">
+          <div class="breakdown-head">
+            <span class="breakdown-title">Annual gross revenue needed</span>
+            <span class="breakdown-total" id="out-gross-revenue">$136,502</span>
+          </div>
+          <div class="stack-bar" role="img" aria-label="Revenue allocation breakdown bar">
+            <div class="stack-seg seg-takehome" id="bar-takehome" style="width: 59%"></div>
+            <div class="stack-seg seg-tax" id="bar-tax" style="width: 23%"></div>
+            <div class="stack-seg seg-expenses" id="bar-expenses" style="width: 5%"></div>
+            <div class="stack-seg seg-buffer" id="bar-buffer" style="width: 13%"></div>
+          </div>
+          <div class="legend-list">
+            <div class="legend-item">
+              <span class="legend-left"><span class="swatch seg-takehome"></span>Take-home pay</span>
+              <span class="legend-amount" id="leg-takehome">$80,000</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-left"><span class="swatch seg-tax"></span>Est. taxes</span>
+              <span class="legend-amount" id="leg-tax">$31,111</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-left"><span class="swatch seg-expenses"></span>Business expenses</span>
+              <span class="legend-amount" id="leg-expenses">$7,200</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-left"><span class="swatch seg-buffer"></span>Profit buffer</span>
+              <span class="legend-amount" id="leg-buffer">$18,191</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-bar" id="out-insight">
+          Charging <strong>20% below</strong> this rate cuts your personal take-home pay dramatically—because taxes and overhead don't shrink at the same pace.
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="btn-copy-link">Copy shareable link</button>
+          <button type="button" class="btn btn-secondary" id="btn-print-summary">Print / Save PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Tier Fixed Project Quote Generator -->
+    <section class="section" id="quote-builder">
+      <div class="section-header">
+        <h2>Turn your rate into a 3-tier project quote</h2>
+        <p>
+          Clients prefer clear options over open-ended hourly billing. Enter your estimated scope below to generate an anchored quote you can paste directly into a proposal email.
+        </p>
+      </div>
+
+      <div class="quote-controls">
+        <div class="field">
+          <label for="input-project-hours">Estimated project hours</label>
+          <div class="input-wrap">
+            <input type="number" id="input-project-hours" class="num-input has-suffix" min="1" max="1000" step="1" value="30" />
+            <span class="input-suffix">hr</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="input-scope-buffer">Scope-creep buffer</label>
+          <div class="input-wrap">
+            <input type="number" id="input-scope-buffer" class="num-input has-suffix" min="0" max="60" step="5" value="15" />
+            <span class="input-suffix">%</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="select-urgency">Delivery / client tier</label>
+          <select id="select-urgency" class="num-input" style="font-family: var(--font-sans);">
+            <option value="1">Standard timeline (1.0×)</option>
+            <option value="1.25">Priority / fast-track (1.25×)</option>
+            <option value="1.5">Urgent or enterprise scope (1.5×)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tiers-grid">
+        <article class="tier-card">
+          <div class="tier-top">
+            <h3 class="tier-name">Essential</h3>
+          </div>
+          <div class="tier-price" id="tier-basic-price">$3,020</div>
+          <div class="tier-meta" id="tier-basic-meta">Core scope · ~24–28 hrs</div>
+          <ul class="tier-list">
+            <li>Primary deliverable only</li>
+            <li>1 consolidated revision round</li>
+            <li>Standard email communication</li>
+            <li>50% upfront, 50% on delivery</li>
+          </ul>
+          <button type="button" class="btn btn-secondary" id="btn-copy-basic" data-tier="basic">Copy quote email</button>
+        </article>
+
+        <article class="tier-card featured">
+          <div class="tier-top">
+            <h3 class="tier-name">Recommended</h3>
+            <span class="tier-tag">Best fit</span>
+          </div>
+          <div class="tier-price" id="tier-std-price">$3,770</div>
+          <div class="tier-meta" id="tier-std-meta">Full scope + buffer · ~30–35 hrs</div>
+          <ul class="tier-list">
+            <li>Complete agreed deliverables</li>
+            <li>2 structured revision rounds</li>
+            <li>Clean handoff &amp; documentation</li>
+            <li>Async progress check-ins</li>
+          </ul>
+          <button type="button" class="btn btn-primary" id="btn-copy-std" data-tier="standard">Copy quote email</button>
+        </article>
+
+        <article class="tier-card">
+          <div class="tier-top">
+            <h3 class="tier-name">Comprehensive</h3>
+          </div>
+          <div class="tier-price" id="tier-prem-price">$5,470</div>
+          <div class="tier-meta" id="tier-prem-meta">Expanded scope + support</div>
+          <ul class="tier-list">
+            <li>Everything in Recommended</li>
+            <li>Priority scheduling &amp; turnaround</li>
+            <li>Strategy call + polish extras</li>
+            <li>30 days post-launch support</li>
+          </ul>
+          <button type="button" class="btn btn-secondary" id="btn-copy-prem" data-tier="premium">Copy quote email</button>
+        </article>
+      </div>
+
+      <!-- Optional digital product CTA controlled by config.js -->
+      <div class="promo-strip is-hidden" id="digital-product-promo">
+        <div>
+          <h3 id="promo-title">Freelance Proposal &amp; Invoice Kit</h3>
+          <p id="promo-desc">Editable 3-tier quote email scripts, scope-of-work checklist, and cash-flow tracker.</p>
+        </div>
+        <a href="#" id="promo-link" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Get the kit</a>
+      </div>
+    </section>
+
+    <!-- Utilization Sensitivity Table -->
+    <section class="section" id="benchmarks">
+      <div class="section-header">
+        <h2>Why billable hours matter so much</h2>
+        <p>
+          Using your exact income, tax, and expense targets, here is how your required hourly rate shifts based on how many of your working hours are actually paid client work.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Billable utilization</th>
+              <th>Billable hrs / yr</th>
+              <th>Billable hrs / wk</th>
+              <th>Required hourly rate</th>
+              <th>8-hr day rate</th>
+            </tr>
+          </thead>
+          <tbody id="sensitivity-tbody">
+            <!-- Populated by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Methodology -->
+    <section class="section" id="methodology">
+      <div class="section-header">
+        <h2>How the formula works</h2>
+        <p>
+          No black box. RateBase uses standard bottom-up cost-plus pricing so you never accidentally forget self-employment taxes or unpaid sales time.
+        </p>
+      </div>
+      <div class="formula-box">
+        working_weeks    = 52 − weeks_off<br />
+        billable_hours   = working_weeks × hours_per_week × (billable_pct / 100)<br />
+        pre_tax_income   = target_take_home ÷ (1 − combined_tax_rate / 100)<br />
+        base_revenue     = pre_tax_income + (monthly_expenses × 12)<br />
+        gross_revenue    = base_revenue × (1 + business_buffer / 100)<br />
+        hourly_rate      = gross_revenue ÷ billable_hours
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-header">
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How do I estimate my combined effective tax rate?</summary>
+          <p>
+            In the U.S., self-employed freelancers pay both regular federal/state income tax and the 15.3% self-employment tax (Social Security &amp; Medicare), minus the standard deduction and Qualified Business Income deduction. Many solo earners set aside 25%–32% of net profit as a safe starting baseline, then adjust with a CPA or tax software.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>What should I include in monthly business expenses?</summary>
+          <p>
+            Include software subscriptions (design tools, hosting, AI tools, accounting), health insurance if not covered elsewhere, business insurance, home office/coworking share, payment processing fees, equipment replacement reserves, and continuing education.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>What if this rate looks higher than what I charge today?</summary>
+          <p>
+            That is very common when transitioning from a W-2 mindset. Keep your existing anchor clients if needed, and test the new calculated rate on your very next inbound lead—especially framed as a fixed 3-tier project quote instead of an hourly line item.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Does RateBase store or send my financial numbers anywhere?</summary>
+          <p>
+            No. Every calculation happens directly in your browser using JavaScript. Your numbers are only encoded in the page URL if you explicitly click <strong>Copy shareable link</strong>.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Resources (driven by config.js) -->
+    <section class="section" id="resources">
+      <div class="section-header">
+        <h2>Helpful freelancer resources</h2>
+        <p>Official tax documentation and invoicing tools to keep your billing and bookkeeping simple.</p>
+      </div>
+      <div class="resources-grid" id="resources-grid">
+        <!-- Populated by app.js from config.js -->
+      </div>
+    </section>
+
+    <!-- Role-specific calculators for SEO internal linking -->
+    <section class="section" id="role-pages">
+      <div class="section-header">
+        <h2>Role-specific rate calculators</h2>
+        <p>Start with pre-filled income, expense, and billable-hour benchmarks tailored to your discipline.</p>
+      </div>
+      <div class="resources-grid">
+        <a class="resource-card" href="./developer-rate-calculator.html" style="text-decoration:none; color:inherit;">
+          <span class="resource-cat">Engineering</span>
+          <h3>Web Developer Rate Calculator</h3>
+          <p>Benchmarked at $110k net, 30% tax, and 65% billable utilization.</p>
+          <span class="resource-link">Open calculator →</span>
+        </a>
+        <a class="resource-card" href="./designer-rate-calculator.html" style="text-decoration:none; color:inherit;">
+          <span class="resource-cat">Design</span>
+          <h3>Graphic &amp; UX Designer Rate Calculator</h3>
+          <p>Benchmarked at $80k net, 28% tax, and 30-hr project quotes.</p>
+          <span class="resource-link">Open calculator →</span>
+        </a>
+        <a class="resource-card" href="./copywriter-rate-calculator.html" style="text-decoration:none; color:inherit;">
+          <span class="resource-cat">Writing</span>
+          <h3>Freelance Copywriter Rate Calculator</h3>
+          <p>Benchmarked at $65k net, 35 hrs/wk, and 60% billable time.</p>
+          <span class="resource-link">Open calculator →</span>
+        </a>
+        <a class="resource-card" href="./video-editor-rate-calculator.html" style="text-decoration:none; color:inherit;">
+          <span class="resource-cat">Video</span>
+          <h3>Video Editor Rate Calculator</h3>
+          <p>Benchmarked at $75k net with higher hardware &amp; software overhead.</p>
+          <span class="resource-link">Open calculator →</span>
+        </a>
+        <a class="resource-card" href="./consultant-rate-calculator.html" style="text-decoration:none; color:inherit;">
+          <span class="resource-cat">Advisory</span>
+          <h3>Independent Consultant Rate Calculator</h3>
+          <p>Benchmarked at $130k net, 55% billable time, and 20% buffer.</p>
+          <span class="resource-link">Open calculator →</span>
+        </a>
+        <a class="resource-card" href="./marketer-rate-calculator.html" style="text-decoration:none; color:inherit;">
+          <span class="resource-cat">Growth</span>
+          <h3>Freelance Marketer Rate Calculator</h3>
+          <p>Benchmarked at $85k net, 28% tax, and retainer-friendly quotes.</p>
+          <span class="resource-link">Open calculator →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>RateBase</strong> — Free browser-based freelance pricing calculator.</span>
+      <span>For planning estimates only; not tax, accounting, or legal advice.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

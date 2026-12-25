@@ -18,7 +18,12 @@
     marketer: { net: 85000, tax: 28, exp: 550, vac: 4, hrs: 40, bill: 60, buf: 15, pHrs: 20 }
   };
 
-  const DEFAULTS = Object.assign({ currency: "USD", scopeBuf: 15, urgency: 1 }, PRESETS.designer);
+  const DEFAULT_PRESET_NAME =
+    document.body && PRESETS[document.body.dataset.defaultPreset]
+      ? document.body.dataset.defaultPreset
+      : "designer";
+
+  const DEFAULTS = Object.assign({ currency: "USD", scopeBuf: 15, urgency: 1 }, PRESETS[DEFAULT_PRESET_NAME]);
 
   const state = Object.assign({}, DEFAULTS);
 
@@ -417,11 +422,11 @@
     els.resetBtn.addEventListener("click", () => {
       Object.assign(state, DEFAULTS);
       els.presetBtns.forEach((b) =>
-        b.setAttribute("aria-pressed", String(b.dataset.preset === "designer"))
+        b.setAttribute("aria-pressed", String(b.dataset.preset === DEFAULT_PRESET_NAME))
       );
       syncInputsFromState();
       render();
-      showToast("Reset to default designer estimates");
+      showToast("Reset to default " + DEFAULT_PRESET_NAME + " estimates");
     });
 
     els.copyLinkBtn.addEventListener("click", () => {
@@ -480,6 +485,9 @@
     });
   }
 
+  els.presetBtns.forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.preset === DEFAULT_PRESET_NAME))
+  );
   loadFromUrlParams();
   applyConfig();
   syncInputsFromState();
